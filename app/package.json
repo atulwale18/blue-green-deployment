@@ -1,0 +1,8 @@
+{
+  "name": "blue-green-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sample app for Kubernetes Blue-Green deployments",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" }
+}

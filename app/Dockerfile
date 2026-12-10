@@ -1,0 +1,12 @@
+FROM node:20-alpine
+ENV NODE_ENV=production
+WORKDIR /app
+COPY package.json ./
+COPY server.js ./
+ARG APP_VERSION=1.0.0
+ARG DEPLOYMENT_COLOR=blue
+ENV APP_VERSION=${APP_VERSION}
+ENV DEPLOYMENT_COLOR=${DEPLOYMENT_COLOR}
+USER node
+EXPOSE 3000
+CMD ["npm", "start"]

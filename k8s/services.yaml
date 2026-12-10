@@ -1,0 +1,44 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-blue
+  namespace: blue-green
+spec:
+  type: ClusterIP
+  selector:
+    app: blue-green-demo
+    slot: blue
+  ports:
+    - name: http
+      port: 80
+      targetPort: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-green
+  namespace: blue-green
+spec:
+  type: ClusterIP
+  selector:
+    app: blue-green-demo
+    slot: green
+  ports:
+    - name: http
+      port: 80
+      targetPort: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-service
+  namespace: blue-green
+spec:
+  type: LoadBalancer
+  selector:
+    app: blue-green-demo
+    slot: blue
+  ports:
+    - name: http
+      port: 80
+      targetPort: 3000
